@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 01</title>
+</head>
+
+<body>
+    <form>
+        <input type="radio" name="color" value="#ffd800" /> Orange
+        <input type="radio" name="color" value="#5ade54" /> Green
+        <input id="saveButton" type="button" value="Сохранить" />
+    </form>
+
+    <script>
+        const form = document.forms[0];
+        const cookie = "bgColor";
+        const oneWeekSeconds = 7 * 24 * 60 * 60;
+        function setCookie(name, value, seconds) {
+            document.cookie = `$encodeURIComponent(name)=${encodeURIComponent(value)}; max-age=${seconds}; path=/`;
+        }
+        function getCookie(name) {
+            const cookies = document.cookie.split("; ");
+            for (let cookie of cookies) {
+                const [cookieName, cookieValue] = cookie.split("=");
+                if (cookieName === encodeURIComponent(name)) {
+                    return decodeURIComponent(cookieValue);
+                }
+            }
+            return null;
+        }
+        function applyColor(savedColor) {
+            if (!savedColor) return;
+            document.body.style.backgroundColor = savedColor;
+            const radioButton = form.querySelector(`input[name="color"][value="${savedColor}"]`);
+            if (radioButton) {
+                radioButton.checked = true;
+            }
+        }
+        const savedColor = getCookie(cookie);
+        if (savedColor) {
+            applyColor(savedColor);
+        }
+        document.querySelector("#saveButton").addEventListener("click", function () {
+            const selectedColor = form.color.value;
+            if (selectedColor) {
+                setCookie(cookie, selectedColor, oneWeekSeconds);
+                applyColor(selectedColor);
+            }
+        });
+        /*
+            Задание:
+            Добавьте возможность сохранить выбранный цвет страницы в cookies сроком на 1 неделю.
+            Добавьте восстановление выбранного цвета из cookies, если они есть, после загрузки документа.
+        */
+    </script>
+</body>
+
+</html>
